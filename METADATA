@@ -13,8 +13,8 @@ third_party {
   }
   homepage: "http://www.perfmark.io"
   identifier {
-    type: "Archive"
-    value: "https://github.com/perfmark/perfmark/archive/6189d8e502b79633fa4dc54dd2725de8419e6d70.zip"
+    type: "Git"
+    value: "https://github.com/perfmark/perfmark.git"
     version: "6189d8e502b79633fa4dc54dd2725de8419e6d70"
   }
 }
