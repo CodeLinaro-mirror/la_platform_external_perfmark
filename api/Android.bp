@@ -17,10 +17,10 @@
 java_library {
     name: "perfmark-api-lib",
     static_libs: [
-        "perfmark-link",
         "perfmark",
-        "perfmark-tag",
-        "perfmark-stringfunction",
+        "perfmark-api-link",
+        "perfmark-api-stringfunction",
+        "perfmark-api-tag",
     ],
     host_supported: true,
     apex_available: [
@@ -44,12 +44,12 @@ java_library {
         "src/main/java/io/perfmark/TaskCloseable.java",
     ],
     static_libs: [
-        "perfmark-impl",
-        "perfmark-link",
-        "perfmark-tag",
-        "perfmark-stringfunction",
         "error_prone_annotations",
         "jsr305",
+        "perfmark-api-impl",
+        "perfmark-api-link",
+        "perfmark-api-stringfunction",
+        "perfmark-api-tag",
     ],
     host_supported: true,
     apex_available: [
@@ -67,7 +67,7 @@ java_library {
 }
 
 java_library {
-    name: "perfmark-tag",
+    name: "perfmark-api-tag",
     srcs: [
         "src/main/java/io/perfmark/Tag.java",
     ],
@@ -83,7 +83,7 @@ java_library {
     java_version: "11",
     sdk_version: "current",
     min_sdk_version: "30",
-    visibility: [":__subpackages__"],
+    visibility: ["//external/perfmark:__subpackages__"],
     target: {
         windows: {
             enabled: true,
@@ -92,7 +92,7 @@ java_library {
 }
 
 java_library {
-    name: "perfmark-link",
+    name: "perfmark-api-link",
     srcs: [
         "src/main/java/io/perfmark/Link.java",
     ],
@@ -108,7 +108,7 @@ java_library {
     java_version: "11",
     sdk_version: "current",
     min_sdk_version: "30",
-    visibility: [":__subpackages__"],
+    visibility: ["//external/perfmark:__subpackages__"],
     target: {
         windows: {
             enabled: true,
@@ -117,7 +117,7 @@ java_library {
 }
 
 java_library {
-    name: "perfmark-stringfunction",
+    name: "perfmark-api-stringfunction",
     srcs: [
         "src/main/java/io/perfmark/StringFunction.java",
     ],
@@ -133,7 +133,7 @@ java_library {
     java_version: "11",
     sdk_version: "current",
     min_sdk_version: "30",
-    visibility: [":__subpackages__"],
+    visibility: ["//external/perfmark:__subpackages__"],
     target: {
         windows: {
             enabled: true,
@@ -142,16 +142,16 @@ java_library {
 }
 
 java_library {
-    name: "perfmark-impl",
+    name: "perfmark-api-impl",
     srcs: [
         "src/main/java/io/perfmark/Impl.java",
     ],
     static_libs: [
-        "perfmark-link",
-        "perfmark-tag",
-        "perfmark-stringfunction",
         "error_prone_annotations",
         "jsr305",
+        "perfmark-api-link",
+        "perfmark-api-stringfunction",
+        "perfmark-api-tag",
     ],
     host_supported: true,
     apex_available: [
@@ -161,7 +161,7 @@ java_library {
     java_version: "11",
     sdk_version: "current",
     min_sdk_version: "30",
-    visibility: [":__subpackages__"],
+    visibility: ["//external/perfmark:__subpackages__"],
     target: {
         windows: {
             enabled: true,

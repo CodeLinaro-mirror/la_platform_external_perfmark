@@ -1,0 +1,241 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+//
+
+// Include this target otherwise PerfMark will be no-op.
+java_library {
+    name: "perfmark-impl",
+    srcs: [
+        "src/main/java/io/perfmark/impl/SecretPerfMarkImpl.java",
+    ],
+    static_libs: [
+        "jsr305",
+        "perfmark-api-impl",
+        "perfmark-api-link",
+        "perfmark-api-stringfunction",
+        "perfmark-api-tag",
+        "perfmark-impl-generator",
+        "perfmark-impl-mark",
+        "perfmark-impl-mark-recorder",
+        "perfmark-impl-storage",
+        "perfmark-java6",
+    ],
+    optimize: {
+        proguard_flags_files: ["proguard.flags"],
+    },
+    host_supported: true,
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
+    java_version: "11",
+    sdk_version: "current",
+    min_sdk_version: "30",
+    target: {
+        windows: {
+            enabled: true,
+        },
+    },
+}
+
+java_library {
+    name: "perfmark-impl-mark-recorder",
+    srcs: ["src/main/java/io/perfmark/impl/MarkRecorder.java"],
+    static_libs: [
+        "jsr305",
+    ],
+    host_supported: true,
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
+    java_version: "11",
+    sdk_version: "current",
+    min_sdk_version: "30",
+    visibility: ["//external/perfmark:__subpackages__"],
+    target: {
+        windows: {
+            enabled: true,
+        },
+    },
+}
+
+java_library {
+    name: "perfmark-impl-thread-info",
+    srcs: ["src/main/java/io/perfmark/impl/ThreadInfo.java"],
+    static_libs: [
+        "jsr305",
+    ],
+    host_supported: true,
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
+    java_version: "11",
+    sdk_version: "current",
+    min_sdk_version: "30",
+    visibility: ["//external/perfmark:__subpackages__"],
+    target: {
+        windows: {
+            enabled: true,
+        },
+    },
+}
+
+java_library {
+    name: "perfmark-impl-mark-recorder-ref",
+    srcs: [
+        "src/main/java/io/perfmark/impl/MarkRecorderRef.java",
+        "src/main/java/io/perfmark/impl/ThreadRef.java",
+        "src/main/java/io/perfmark/impl/ThreadRefInfo.java",
+    ],
+    static_libs: [
+        "jsr305",
+        "perfmark-impl-thread-info",
+    ],
+    host_supported: true,
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
+    java_version: "11",
+    sdk_version: "current",
+    min_sdk_version: "30",
+    visibility: ["//external/perfmark:__subpackages__"],
+    target: {
+        windows: {
+            enabled: true,
+        },
+    },
+}
+
+java_library {
+    name: "perfmark-impl-generator",
+    srcs: ["src/main/java/io/perfmark/impl/Generator.java"],
+    static_libs: [
+        "jsr305",
+    ],
+    host_supported: true,
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
+    java_version: "11",
+    sdk_version: "current",
+    min_sdk_version: "30",
+    visibility: ["//external/perfmark:__subpackages__"],
+    target: {
+        windows: {
+            enabled: true,
+        },
+    },
+}
+
+java_library {
+    name: "perfmark-impl-storage",
+    srcs: [
+        "src/main/java/io/perfmark/impl/Storage.java",
+    ],
+    static_libs: [
+        "jsr305",
+        "perfmark-impl-generator",
+        "perfmark-impl-mark",
+        "perfmark-impl-mark-holder",
+        "perfmark-impl-mark-list",
+    ],
+    host_supported: true,
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
+    java_version: "11",
+    sdk_version: "current",
+    min_sdk_version: "30",
+    visibility: ["//external/perfmark:__subpackages__"],
+    target: {
+        windows: {
+            enabled: true,
+        },
+    },
+}
+
+java_library {
+    name: "perfmark-impl-mark-holder",
+    srcs: ["src/main/java/io/perfmark/impl/MarkHolder.java"],
+    static_libs: [
+        "jsr305",
+        "perfmark-impl-mark-list",
+    ],
+    host_supported: true,
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
+    java_version: "11",
+    sdk_version: "current",
+    min_sdk_version: "30",
+    visibility: ["//external/perfmark:__subpackages__"],
+    target: {
+        windows: {
+            enabled: true,
+        },
+    },
+}
+
+java_library {
+    name: "perfmark-impl-mark",
+    srcs: ["src/main/java/io/perfmark/impl/Mark.java"],
+    static_libs: [
+        "jsr305",
+        "perfmark-impl-generator",
+    ],
+    host_supported: true,
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
+    java_version: "11",
+    sdk_version: "current",
+    min_sdk_version: "30",
+    visibility: ["//external/perfmark:__subpackages__"],
+    target: {
+        windows: {
+            enabled: true,
+        },
+    },
+}
+
+java_library {
+    name: "perfmark-impl-mark-list",
+    srcs: ["src/main/java/io/perfmark/impl/MarkList.java"],
+    static_libs: [
+        "jsr305",
+        "perfmark-impl-mark",
+    ],
+    host_supported: true,
+    apex_available: [
+        "//apex_available:anyapex",
+        "//apex_available:platform",
+    ],
+    java_version: "11",
+    sdk_version: "current",
+    min_sdk_version: "30",
+    visibility: ["//external/perfmark:__subpackages__"],
+    target: {
+        windows: {
+            enabled: true,
+        },
+    },
+}
